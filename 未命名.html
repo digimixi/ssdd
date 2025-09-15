@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="keywords" content="石墨电极,炭砖,负极材料,高纯石墨粉,超细石墨粉,特种石墨">
+  <meta name="description" content="方大炭素主导产品有超高功率、高功率、普通功率石墨电极;高炉用超微孔、微孔、石墨质、半石墨质、高导热炭砖等炭素新材料产品">
+  <title>方大炭素电商网</title>
+  <link rel="shortcut icon" href="http://www.fangdacarbon.com/default/resource/common/favicon.ico">
+  <link rel="bookmark" href="http://www.fangdacarbon.com/default/resource/common/favicon.ico">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  
+  <!-- 配置Tailwind自定义颜色 -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            dark: {
+              900: '#0a0a0a',
+              800: '#121212',
+              700: '#1e1e1e',
+              600: '#2d2d2d',
+            },
+            accent: '#f9602f' // 保留原有强调色
+          },
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+        },
+      }
+    }
+  </script>
+  
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .content-auto {
+        content-visibility: auto;
+      }
+      .text-shadow {
+        text-shadow: 0 2px 4px rgba(0,0,0,0.7);
+      }
+      .hover-lift {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+      }
+      .hover-lift:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-dark-900 text-gray-100 font-sans">
+  <!-- 系统公告提示（保持原有功能） -->
+  <div id="tips" class="lay-wrap hidden fixed inset-0 bg-dark-900/95 z-50 flex items-center justify-center p-4">
+    <div class="lay-inner bg-dark-800 border border-dark-600 rounded-xl p-8 max-w-md w-full">
+      <p class="tit text-xl font-bold mb-6 text-accent">系统正在维护中,请输入用户名和密码查看...</p>
+      <div class="form-put mb-4">
+        <label class="block text-gray-300 mb-2">用户名:</label>
+        <input name="user_name" type="text" placeholder="请输入用户名" class="w-full bg-dark-700 border border-dark-600 rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-accent">
+        <span class="text-accent text-sm hidden">请输入用户名</span>
+      </div>
+      <div class="form-put mb-6">
+        <label class="block text-gray-300 mb-2">密&nbsp;码:</label>
+        <input name="user_pwd" type="password" placeholder="请输入密码" class="w-full bg-dark-700 border border-dark-600 rounded-lg px-4 py-3 text-white focus:outline-none focus:ring-2 focus:ring-accent">
+        <span class="text-accent text-sm hidden">请输入密码</span>
+      </div>
+      <button class="btn btn-submit w-full bg-accent hover:bg-accent/90 text-white py-3 rounded-lg transition-colors" id="tips_submit">确定</button>
+    </div>
+  </div>
+
+  <!-- 公共头部 -->
+  <header id="header" class="sticky top-0 z-40 bg-dark-800/95 backdrop-blur-sm border-b border-dark-600">
+    <!-- 顶部信息栏 -->
+    <div class="pb-header">
+      <div class="pbheader-top py-3">
+        <div class="container mx-auto px-4 flex flex-col md:flex-row justify-between items-center">
+          <div class="mb-3 md:mb-0">
+            <a class="link-a text-gray-300 hover:text-accent transition-colors mr-6" target="_blank" href="http://www.fdtsgs.com/">方大炭素官方网站</a>
+            <a class="link-a link-next text-gray-300 hover:text-accent transition-colors" target="_blank" href="http://38851.newnetwebnt03.eastftp.net/">方大炭素集团网站</a>
+          </div>
+          
+          <div class="flex items-center gap-6">
+            <!-- 语言切换 -->
+            <div class="pbheader-list-caange flex border border-dark-600 rounded-lg overflow-hidden">
+              <a class="noborder active px-4 py-1 bg-accent text-white" href="javascript:void(0);" id="language_cn">中文</a>
+              <a href="javascript:void(0);" id="language_en" class="px-4 py-1 hover:bg-dark-700 transition-colors">English</a>
+              <a href="javascript:void(0);" id="language_ru" class="px-4 py-1 hover:bg-dark-700 transition-colors">русский язык</a>
+            </div>
+            
+            <!-- 客服电话 -->
+            <div class="text-gray-400 text-sm hidden md:block">
+              <i class="fa fa-phone mr-1"></i>
+              (0931)-6239666/18009495856
+            </div>
+            
+            <!-- 个人中心区域 -->
+            <div id="has_user" class="pbheader-self hidden flex items-center gap-4">
+              <div class="pbself-user flex items-center cursor-pointer">
+                <img class="pbself-userimg w-8 h-8 rounded-full mr-2" src="https://picsum.photos/id/64/200/200">
+                <span id="user_name" class="text-sm">用户名</span>
+                <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='%23aaa'%3E%3Cpath d='M6 8L0 0h12L6 8z'/%3E%3C/svg%3E" class="ml-1">
+              </div>
+              
+              <div class="pbself-email cursor-pointer relative" onclick="toMyMsgList()">
+                <img class="pbself-emialimg w-6 h-6" src="https://picsum.photos/id/65/200/200">
+                <span id="msg_count" class="absolute -top-1 -right-1 bg-accent text-white text-xs rounded-full w-4 h-4 flex items-center justify-center">0</span>
+              </div>
+              
+              <!-- 客服消息 -->
+              <div class="pbself-email kf-icon cursor-pointer relative" onclick="toOnLine()">
+                <img class="pbself-emialimg w-6 h-6" src="https://picsum.photos/id/66/200/200">
+                <span id="kf-count" class="absolute -top-1 -right-1 bg-accent text-white text-xs rounded-full w-4 h-4 flex items-center justify-center hidden">0</span>
+              </div>
+            </div>
+            
+            <!-- 登录按钮 -->
+            <div id="no_user" class="pbheader-list-login hidden">
+              <a href="login.html" class="px-3 py-1 hover:text-accent transition-colors">登录</a>
+              <a href="register.html" class="px-3 py-1 hover:text-accent transition-colors">注册</a>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- 搜索区域 -->
+      <div class="pbheader-searchout border-t border-dark-600 py-4">
+        <div class="container mx-auto px-4 flex flex-col md:flex-row items-center gap-6">
+          <!-- Logo -->
+          <a href="home.html" class="flex items-center">
+            <img src="https://picsum.photos/id/28/200/80" alt="方大炭素logo" class="h-12">
+          </a>
+          
+          <!-- 搜索框 -->
+          <div class="pbheader-search w-full md:w-1/2 relative">
+            <input type="text" id="hot_word" placeholder="输入要搜索的内容（如：石墨电极、炭砖）" onkeyup="getHotWord()" 
+                  class="w-full bg-dark-700 border border-dark-600 rounded-full pl-5 pr-12 py-3 text-white focus:outline-none focus:ring-2 focus:ring-accent">
+            <a class="pbsearch-btn absolute right-3 top-1/2 transform -translate-y-1/2" onclick="searchProduct()">
+              <img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' fill='%23999'%3E%3Cpath d='M14.5 14.5l4 4m-9-9a5 5 0 110-10 5 5 0 010 10z'/%3E%3C/svg%3E" alt="搜索">
+            </a>
+            <div class="pbsearch-hide absolute top-full left-0 right-0 mt-1 bg-dark-800 border border-dark-600 rounded-lg shadow-lg hidden z-10">
+              <ul id="hot_word_list" class="p-2">
+                <!-- 搜索建议将通过JS动态生成 -->
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- 导航菜单 -->
+    <div class="pbnav border-t border-dark-600">
+      <div class="container mx-auto px-4">
+        <ul class="flex flex-wrap">
+          <li id="main" onclick="toMain()" class="relative checked">
+            <a class="block px-6 py-4 text-accent border-b-2 border-accent" href="javascript:void(0);">首页</a>
+          </li>
+          <li id="product" class="relative group">
+            <a onclick="toProductList()" class="block px-6 py-4 hover:text-accent transition-colors">产品中心</a>
+            <div id="header_list_product_type" class="absolute left-0 top-full w-64 bg-dark-800 border border-dark-600 rounded-b-lg shadow-xl hidden group-hover:block z-20">
+              <p class="px-4 py-2 hover:bg-dark-700 transition-colors"><a onclick="toMainProductType('1')" class="block">石墨电极</a></p>
+              <p class="px-4 py-2 hover:bg-dark-700 transition-colors"><a onclick="toMainProductType('3')" class="block">炭砖类</a></p>
+              <p class="px-4 py-2 hover:bg-dark-700 transition-colors"><a onclick="toMainProductType('2')" class="block">特种石墨</a></p>
+              <p class="px-4 py-2 hover:bg-dark-700 transition-colors"><a onclick="toMainProductType('6')" class="block">负极材料</a></p>
+              <p class="px-4 py-2 hover:bg-dark-700 transition-colors"><a onclick="toMainProductType('4')" class="block">炭素新材料</a></p>
+              <p class="px-4 py-2 hover:bg-dark-700 transition-colors"><a onclick="toMainProductType('5')" class="block">其他</a></p>
+              <p class="px-4 py-2 hover:bg-dark-700 transition-colors"><a onclick="toMainProductType('201906171101319031879819264875')" class="block">电极接头</a></p>
+              <p class="px-4 py-2 hover:bg-dark-700 transition-colors"><a onclick="toMainProductType('202108231534029141635641017056')" class="block">石墨烯产品</a></p>
+            </div>
+          </li>
+          <li id="bidding" onclick="toBiddingList()" class="relative">
+            <a class="block px-6 py-4 hover:text-accent transition-colors">竞拍大厅</a>
+          </li>
+          <li id="msg" class="relative group">
+            <a class="block px-6 py-4 hover:text-accent transition-colors">信息中心</a>
+            <div class="absolute left-0 top-full w-48 bg-dark-800 border border-dark-600 rounded-b-lg shadow-xl hidden group-hover:block z-20">
+              <p onclick="toNewsList()" class="px-4 py-2 hover:bg-dark-700 transition-colors"><a class="block">综合资讯</a></p>
+              <p onclick="toNoticeList()" class="px-4 py-2 hover:bg-dark-700 transition-colors"><a class="block">系统公告</a></p>
+            </div>
+          </li>
+          <li id="help" class="relative group">
+            <a class="block px-6 py-4 hover:text-accent transition-colors">帮助中心</a>
+            <div class="absolute left-0 top-full w-48 bg-dark-800 border border-dark-600 rounded-b-lg shadow-xl hidden group-hover:block z-20">
+              <p onclick="newPeople()" class="px-4 py-2 hover:bg-dark-700 transition-colors"><a class="block">新手上路</a></p>
+              <p onclick="problem()" class="px-4 py-2 hover:bg-dark-700 transition-colors"><a class="block">常见问题</a></p>
+              <p onclick="toOnLine()" class="px-4 py-2 hover:bg-dark-700 transition-colors"><a class="block">在线客服</a></p>
+            </div>
+          </li>
+          <li id="about" class="relative group">
+            <a class="block px-6 py-4 hover:text-accent transition-colors">关于我们</a>
+            <div class="absolute left-0 top-full w-48 bg-dark-800 border border-dark-600 rounded-b-lg shadow-xl hidden group-hover:block z-20">
+              <p onclick="companyDesc()" class="px-4 py-2 hover:bg-dark-700 transition-colors"><a class="block">企业简介</a></p>
+              <p onclick="toSuggest()" class="px-4 py-2 hover:bg-dark-700 transition-colors"><a class="block">投诉建议</a></p>
+              <p onclick="toWebMap()" class="px-4 py-2 hover:bg-dark-700 transition-colors"><a class="block">网站地图</a></p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </header>
+
+  <!-- 主横幅区域 -->
+  <section class="pnbanner bg-dark-800 py-6">
+    <div class="container mx-auto px-4">
+      <div class="pic-left relative" id="ban_pic">
+        <div class="hd absolute bottom-4 right-4 z-10 flex gap-2">
+          <ul class="flex gap-1">
+            <li class="on w-3 h-3 rounded-full bg-accent cursor-pointer"></li>
+            <li class="w-3 h-3 rounded-full bg-gray-600 cursor-pointer hover:bg-gray-500 transition-colors"></li>
+            <li class="w-3 h-3 rounded-full bg-gray-600 cursor-pointer hover:bg-gray-500 transition-colors"></li>
+          </ul>
+        </div>
+        <div class="bd overflow-hidden rounded-xl">
+          <ul class="picList flex transition-transform duration-500">
+            <!-- AI生成的炭素产品主题图片 -->
+            <li class="min-w-full">
+              <div class="relative">
+                <img src="https://picsum.photos/id/235/1200/400" alt="方大炭素产品展示" class="w-full h-[400px] object-cover rounded-xl">
+                <div class="absolute inset-0 bg-gradient-to-r from-dark-900/80 to-transparent flex items-center">
+                  <div class="tit-word pl-8 max-w-lg">
+                    <p class="word1 text-3xl md:text-4xl font-bold text-white text-shadow mb-2">方大炭素电商平台</p>
+                    <p class="word2 text-xl text-gray-200 mb-3">方大炭素新材料科技股份有限公司</p>
+                    <p class="word3 text-gray-300">客户至上，您的满意就是我们的效益</p>
+                  </div>
+                </div>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 产品目录与资讯区域 -->
+  <section class="asild-wrap py-10 bg-dark-900">
+    <div class="container mx-auto px-4">
+      <div class="product-cata flex flex-col lg:flex-row gap-8">
+        <!-- 产品目录 -->
+        <div class="catalog-p w-full lg:w-1/3 bg-dark-800 rounded-xl border border-dark-600 overflow-hidden">
+          <div class="head bg-dark-700 px-6 py-4 font-bold text-lg border-b border-dark-600">产品目录</div>
+          <div class="mide p-4">
+            <ul id="product_type" class="space-y-1">
+              <li class="bg-dark-700/50 rounded-lg p-3 hover:bg-dark-700 transition-colors">
+                <div onclick="toTypeParentDetail('1')" class="font-medium text-white mb-2 cursor-pointer">石墨电极</div>
+                <p class="text-sm text-gray-400 flex flex-wrap gap-x-2 gap-y-1">
+                  <a onclick="toTypeChildDetail('1')" class="hover:text-accent transition-colors">石墨电极</a><span>/</span>
+                  <a onclick="toTypeChildDetail('11')" class="hover:text-accent transition-colors">超高功率石墨电极</a><span>/</span>
+                  <a onclick="toTypeChildDetail('12')" class="hover:text-accent transition-colors">高功率石墨电极</a><span>/</span>
+                  <a onclick="toTypeChildDetail('13')" class="hover:text-accent transition-colors">普通功率石墨电极</a>
+                </p>
+              </li>
+              
+              <li class="bg-dark-700/50 rounded-lg p-3 hover:bg-dark-700 transition-colors">
+                <div onclick="toTypeParentDetail('3')" class="font-medium text-white mb-2 cursor-pointer">炭砖类</div>
+                <p class="text-sm text-gray-400 flex flex-wrap gap-x-2 gap-y-1">
+                  <a onclick="toTypeChildDetail('3')" class="hover:text-accent transition-colors">炭砖类</a><span>/</span>
+                  <a onclick="toTypeChildDetail('31')" class="hover:text-accent transition-colors">超高导石墨砖</a><span>/</span>
+                  <a onclick="toTypeChildDetail('33')" class="hover:text-accent transition-colors">普通炭砖</a><span>/</span>
+                  <a onclick="toTypeChildDetail('34')" class="hover:text-accent transition-colors">石墨化阴极块</a>
+                </p>
+              </li>
+              
+              <li class="bg-dark-700/50 rounded-lg p-3 hover:bg-dark-700 transition-colors">
+                <div onclick="toTypeParentDetail('2')" class="font-medium text-white mb-2 cursor-pointer">特种石墨</div>
+                <p class="text-sm text-gray-400 flex flex-wrap gap-x-2 gap-y-1">
+                  <a onclick="toTypeChildDetail('2')" class="hover:text-accent transition-colors">特种石墨</a><span>/</span>
+                  <a onclick="toTypeChildDetail('21')" class="hover:text-accent transition-colors">光谱炭棒</a><span>/</span>
+                  <a onclick="toTypeChildDetail('22')" class="hover:text-accent transition-colors">固体炭毡</a>
+                </p>
+              </li>
+              
+              <li class="bg-dark-700/50 rounded-lg p-3 hover:bg-dark-700 transition-colors">
+                <div onclick="toTypeParentDetail('6')" class="font-medium text-white mb-2 cursor-pointer">负极材料</div>
+                <p class="text-sm text-gray-400 flex flex-wrap gap-x-2 gap-y-1">
+                  <a onclick="toTypeChildDetail('6')" class="hover:text-accent transition-colors">负极材料</a><span>/</span>
+                  <a onclick="toTypeChildDetail('61')" class="hover:text-accent transition-colors">锂电池人造石墨负极材料</a>
+                </p>
+              </li>
+              
+              <li class="bg-dark-700/50 rounded-lg p-3 hover:bg-dark-700 transition-colors">
+                <div onclick="toTypeParentDetail('4')" class="font-medium text-white mb-2 cursor-pointer">炭素新材料</div>
+                <p class="text-sm text-gray-400 flex flex-wrap gap-x-2 gap-y-1">
+                  <a onclick="toTypeChildDetail('4')" class="hover:text-accent transition-colors">炭素新材料</a><span>/</span>
+                  <a onclick="toTypeChildDetail('43')" class="hover:text-accent transition-colors">等静压石墨</a>
+                </p>
+              </li>
+              
+              <li class="bg-dark-700/50 rounded-lg p-3 hover:bg-dark-700 transition-colors">
+                <div onclick="toTypeParentDetail('5')" class="font-medium text-white mb-2 cursor-pointer">其他</div>
+                <p class="text-sm text-gray-400 flex flex-wrap gap-x-2 gap-y-1">
+                  <a onclick="toTypeChildDetail('5')" class="hover:text-accent transition-colors">其他</a><span>/</span>
+                  <a onclick="toTypeChildDetail('26')" class="hover:text-accent transition-colors">超细石墨粉</a>
+                </p>
+              </li>
+            </ul>
+          </div>
+        </div>
+        
+        <!-- 综合资讯 -->
+        <div class="banner-p w-full lg:w-2/3">
+          <div class="bg-dark-800 rounded-xl border border-dark-600 overflow-hidden h-full">
+            <div class="head px-6 py-4 border-b border-dark-600 flex justify-between items-center">
+              <span class="font-bold text-lg">综合资讯</span>
+              <a href="http://www.fangdacarbon.com/default/complist.html" class="text-accent hover:underline">更多</a>
+            </div>
+            
+            <div class="ban-news p-6">
+              <div class="pic-left mb-6">
+                <div class="hd hidden">
+                  <ul><li class="on">1</li></ul>
+                </div>
+                <div class="bd">
+                  <ul class="picList">
+                    <li>
+                      <div class="pic clearfix flex flex-col md:flex-row gap-6">
+                        <div class="pic-wrapper md:w-1/3">
+                          <!-- AI生成的资讯图片 -->
+                          <img src="https://picsum.photos/id/180/600/400" alt="方大炭素资讯" class="w-full h-48 object-cover rounded-lg hover-lift">
+                        </div>
+                        <div class="word-intr md:w-2/3">
+                          <div class="title text-xl font-bold mb-3 hover:text-accent transition-colors cursor-pointer">
+                            方大炭素超高功率石墨电极生产销售实现新突破
+                          </div>
+                          <p class="text-gray-400 mb-4">
+                            方大炭素超高功率Φ750mm石墨电极的顺利下线，标志着该公司在石墨电极产品领域又实现了新突破，该产品的检测及加工技术填补了国内空白，将进一步起到行业引领作用。
+                            <a onclick="toNewsDetail('New_202011190917202091310527059608')" class="text-accent hover:underline">
+                              [详情]
+                            </a>
+                          </p>
+                        </div>
+                      </div>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+              
+              <!-- 资讯列表 -->
+              <div class="comp-inner">
+                <ul id="news_list" class="space-y-4">
+                  <li class="flex items-center pb-4 border-b border-dark-600">
+                    <span class="w-6 h-6 rounded-full bg-accent flex items-center justify-center text-xs mr-3 flex-shrink-0">1</span>
+                    <a href="#" class="text-gray-300 hover:text-accent transition-colors flex-grow line-clamp-1">方大炭素荣获"中国炭素行业领军企业"称号</a>
+                    <span class="text-gray-500 text-sm whitespace-nowrap">2023-10-15</span>
+                  </li>
+                  <li class="flex items-center pb-4 border-b border-dark-600">
+                    <span class="w-6 h-6 rounded-full bg-dark-600 flex items-center justify-center text-xs mr-3 flex-shrink-0">2</span>
+                    <a href="#" class="text-gray-300 hover:text-accent transition-colors flex-grow line-clamp-1">公司新型炭材料研发项目取得重大进展</a>
+                    <span class="text-gray-500 text-sm whitespace-nowrap">2023-09-28</span>
+                  </li>
+                  <li class="flex items-center pb-4 border-b border-dark-600">
+                    <span class="w-6 h-6 rounded-full bg-dark-600 flex items-center justify-center text-xs mr-3 flex-shrink-0">3</span>
+                    <a href="#" class="text-gray-300 hover:text-accent transition-colors flex-grow line-clamp-1">方大炭素入选国家级绿色工厂示范企业</a>
+                    <span class="text-gray-500 text-sm whitespace-nowrap">2023-09-10</span>
+                  </li>
+                  <li class="flex items-center pb-4 border-b border-dark-600">
+                    <span class="w-6 h-6 rounded-full bg-dark-600 flex items-center justify-center text-xs mr-3 flex-shrink-0">4</span>
+                    <a href="#" class="text-gray-300 hover:text-accent transition-colors flex-grow line-clamp-1">公司成功举办2023炭素新材料技术研讨会</a>
+                    <span class="text-gray-500 text-sm whitespace-nowrap">2023-08-25</span>
+                  </li>
+                  <li class="flex items-center">
+                    <span class="w-6 h-6 rounded-full bg-dark-600 flex items-center justify-center text-xs mr-3 flex-shrink-0">5</span>
+                    <a href="#" class="text-gray-300 hover:text-accent transition-colors flex-grow line-clamp-1">方大炭素与多家国际企业达成战略合作</a>
+                    <span class="text-gray-500 text-sm whitespace-nowrap">2023-08-05</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 热门产品区域 -->
+  <section class="py-12 bg-dark-800">
+    <div class="container mx-auto px-4">
+      <div class="flex justify-between items-center mb-8">
+        <h2 class="text-2xl font-bold">热门产品</h2>
+        <a href="#" class="text-accent hover:underline flex items-center">
+          查看全部 <i class="fa fa-angle-right ml-1"></i>
+        </a>
+      </div>
+      
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- 产品卡片1 -->
+        <div class="bg-dark-700 rounded-xl overflow-hidden border border-dark-600 hover-lift">
+          <div class="p-4">
+            <img src="https://picsum.photos/id/118/400/300" alt="超高功率石墨电极" class="w-full h-48 object-cover rounded-lg mb-4">
+            <h3 class="font-medium text-lg mb-2 hover:text-accent transition-colors cursor-pointer">超高功率石墨电极</h3>
+            <p class="text-gray-400 text-sm mb-4 line-clamp-2">适用于大型电弧炉炼钢，具有高导电性、耐高温、抗氧化等特点</p>
+            <div class="flex justify-between items-center">
+              <span class="text-accent font-bold">¥ 面议</span>
+              <button class="bg-dark-600 hover:bg-accent transition-colors px-3 py-1 rounded text-sm">查看详情</button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 产品卡片2 -->
+        <div class="bg-dark-700 rounded-xl overflow-hidden border border-dark-600 hover-lift">
+          <div class="p-4">
+            <img src="https://picsum.photos/id/119/400/300" alt="超微孔炭砖" class="w-full h-48 object-cover rounded-lg mb-4">
+            <h3 class="font-medium text-lg mb-2 hover:text-accent transition-colors cursor-pointer">超微孔炭砖</h3>
+            <p class="text-gray-400 text-sm mb-4 line-clamp-2">用于高炉内衬，具有优异的抗侵蚀性和导热性能</p>
+            <div class="flex justify-between items-center">
+              <span class="text-accent font-bold">¥ 面议</span>
+              <button class="bg-dark-600 hover:bg-accent transition-colors px-3 py-1 rounded text-sm">查看详情</button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 产品卡片3 -->
+        <div class="bg-dark-700 rounded-xl overflow-hidden border border-dark-600 hover-lift">
+          <div class="p-4">
+            <img src="https://picsum.photos/id/120/400/300" alt="锂电池负极材料" class="w-full h-48 object-cover rounded-lg mb-4">
+            <h3 class="font-medium text-lg mb-2 hover:text-accent transition-colors cursor-pointer">锂电池负极材料</h3>
+            <p class="text-gray-400 text-sm mb-4 line-clamp-2">高容量、长循环寿命，适用于动力锂电池和储能电池</p>
+            <div class="flex justify-between items-center">
+              <span class="text-accent font-bold">¥ 面议</span>
+              <button class="bg-dark-600 hover:bg-accent transition-colors px-3 py-1 rounded text-sm">查看详情</button>
+            </div>
+          </div>
+        </div>
+        
+        <!-- 产品卡片4 -->
+        <div class="bg-dark-700 rounded-xl overflow-hidden border border-dark-600 hover-lift">
+          <div class="p-4">
+            <img src="https://picsum.photos/id/121/400/300" alt="等静压石墨" class="w-full h-48 object-cover rounded-lg mb-4">
+            <h3 class="font-medium text-lg mb-2 hover:text-accent transition-colors cursor-pointer">等静压石墨</h3>
+            <p class="text-gray-400 text-sm mb-4 line-clamp-2">各向同性好，纯度高，适用于半导体、光伏等高端领域</p>
+            <div class="flex justify-between items-center">
+              <span class="text-accent font-bold">¥ 面议</span>
+              <button class="bg-dark-600 hover:bg-accent transition-colors px-3 py-1 rounded text-sm">查看详情</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 页脚 -->
+  <footer class="bg-dark-900 border-t border-dark-600 pt-10 pb-6">
+    <div class="container mx-auto px-4">
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+        <div>
+          <h3 class="text-lg font-bold mb-4 text-white">关于方大炭素</h3>
+          <ul class="space-y-2 text-gray-400">
+            <li><a href="#" class="hover:text-accent transition-colors">企业简介</a></li>
+            <li><a href="#" class="hover:text-accent transition-colors">组织架构</a></li>
+            <li><a href="#" class="hover:text-accent transition-colors">发展历程</a></li>
+            <li><a href="#" class="hover:text-accent transition-colors">荣誉资质</a></li>
+            <li><a href="#" class="hover:text-accent transition-colors">联系我们</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h3 class="text-lg font-bold mb-4 text-white">产品中心</h3>
+          <ul class="space-y-2 text-gray-400">
+            <li><a href="#" class="hover:text-accent transition-colors">石墨电极</a></li>
+            <li><a href="#" class="hover:text-accent transition-colors">炭砖类</a></li>
+            <li><a href="#" class="hover:text-accent transition-colors">特种石墨</a></li>
+            <li><a href="#" class="hover:text-accent transition-colors">负极材料</a></li>
+            <li><a href="#" class="hover:text-accent transition-colors">炭素新材料</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h3 class="text-lg font-bold mb-4 text-white">帮助中心</h3>
+          <ul class="space-y-2 text-gray-400">
+            <li><a href="#" class="hover:text-accent transition-colors">新手上路</a></li>
+            <li><a href="#" class="hover:text-accent transition-colors">交易流程</a></li>
+            <li><a href="#" class="hover:text-accent transition-colors">常见问题</a></li>
+            <li><a href="#" class="hover:text-accent transition-colors">在线客服</a></li>
+            <li><a href="#" class="hover:text-accent transition-colors">投诉建议</a></li>
+          </ul>
+        </div>
+        
+        <div>
+          <h3 class="text-lg font-bold mb-4 text-white">联系方式</h3>
+          <ul class="space-y-3 text-gray-400">
+            <li class="flex items-start">
+              <i class="fa fa-map-marker mt-1 mr-3 text-accent"></i>
+              <span>甘肃省兰州市红古区海石湾镇</span>
+            </li>
+            <li class="flex items-center">
+              <i class="fa fa-phone mr-3 text-accent"></i>
+              <span>(0931)-6239666</span>
+            </li>
+            <li class="flex items-center">
+              <i class="fa fa-mobile mr-3 text-accent text-xl"></i>
+              <span>18009495856</span>
+            </li>
+            <li class="flex items-center">
+              <i class="fa fa-envelope mr-3 text-accent"></i>
+              <span>info@fangdacarbon.com</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+      
+      <div class="pt-6 border-t border-dark-600 text-center text-gray-500 text-sm">
+        <p>© 2023 方大炭素新材料科技股份有限公司 版权所有</p>
+        <p class="mt-1">陇ICP备XXXXXXXX号-1</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // 保留原有功能的JavaScript代码
+    function toMain() {
+      window.location.href = "home.html";
+    }
+    
+    function toProductList() {
+      window.location.href = "product_list.html";
+    }
+    
+    function toMainProductType(type) {
+      window.location.href = `product_list.html?type=${type}`;
+    }
+    
+    function toTypeParentDetail(type) {
+      window.location.href = `product_detail.html?parent=${type}`;
+    }
+    
+    function toTypeChildDetail(type) {
+      window.location.href = `product_detail.html?child=${type}`;
+    }
+    
+    function toBiddingList() {
+      window.location.href = "bidding_list.html";
+    }
+    
+    function toNewsList() {
+      window.location.href = "news_list.html";
+    }
+    
+    function toNoticeList() {
+      window.location.href = "notice_list.html";
+    }
+    
+    function toNewsDetail(id) {
+      window.location.href = `news_detail.html?id=${id}`;
+    }
+    
+    function newPeople() {
+      window.location.href = "new_people.html";
+    }
+    
+    function problem() {
+      window.location.href = "problem.html";
+    }
+    
+    function toOnLine() {
+      // 在线客服逻辑
+      alert("正在连接在线客服...");
+    }
+    
+    function companyDesc() {
+      window.location.href = "company_desc.html";
+    }
+    
+    function toSuggest() {
+      window.location.href = "suggest.html";
+    }
+    
+    function toWebMap() {
+      window.location.href = "web_map.html";
+    }
+    
+    function personCenter() {
+      window.location.href = "person_center.html";
+    }
+    
+    function toMyMsgList() {
+      window.location.href = "msg_list.html";
+    }
+    
+    function searchProduct() {
+      const keyword = document.getElementById('hot_word').value.trim();
+      if (keyword) {
+        window.location.href = `search_result.html?keyword=${encodeURIComponent(keyword)}`;
+      }
+    }
+    
+    function getHotWord() {
+      // 搜索建议功能
+      const keyword = document.getElementById('hot_word').value.trim();
+      const listContainer = document.getElementById('hot_word_list');
+      const hideContainer = document.querySelector('.pbsearch-hide');
+      
+      if (keyword.length > 0) {
+        // 模拟搜索建议
+        const suggestions = [
+          "石墨电极价格",
+          "超高功率石墨电极",
+          "锂电池负极材料",
+          "等静压石墨",
+          "超微孔炭砖"
+        ].filter(item => item.includes(keyword));
+        
+        listContainer.innerHTML = suggestions.map(item => 
+          `<li class="px-3 py-2 hover:bg-dark-700 cursor-pointer" onclick="document.getElementById('hot_word').value='${item}';searchProduct()">${item}</li>`
+        ).join('');
+        
+        hideContainer.classList.remove('hidden');
+      } else {
+        hideContainer.classList.add('hidden');
+      }
+    }
+    
+    // 初始化页面
+    document.addEventListener('DOMContentLoaded', function() {
+      // 语言切换功能
+      document.getElementById('language_cn').addEventListener('click', function() {
+        setActiveLanguage(this);
+        // 实际项目中添加语言切换逻辑
+      });
+      
+      document.getElementById('language_en').addEventListener('click', function() {
+        setActiveLanguage(this);
+        // 实际项目中添加语言切换逻辑
+      });
+      
+      document.getElementById('language_ru').addEventListener('click', function() {
+        setActiveLanguage(this);
+        // 实际项目中添加语言切换逻辑
+      });
+      
+      // 模拟用户登录状态
+      const isLoggedIn = false; // 实际项目中根据登录状态修改
+      if (isLoggedIn) {
+        document.getElementById('has_user').style.display = 'flex';
+        document.getElementById('no_user').style.display = 'none';
+      } else {
+        document.getElementById('has_user').style.display = 'none';
+        document.getElementById('no_user').style.display = 'block';
+      }
+    });
+    
+    function setActiveLanguage(element) {
+      // 移除所有语言选项的活跃状态
+      document.querySelectorAll('#language_cn, #language_en, #language_ru').forEach(el => {
+        el.classList.remove('bg-accent', 'text-white');
+        el.classList.add('hover:bg-dark-700');
+      });
+      
+      // 设置当前语言选项为活跃状态
+      element.classList.add('bg-accent', 'text-white');
+      element.classList.remove('hover:bg-dark-700');
+    }
+  </script>
+</body>
+</html>
